@@ -14,7 +14,7 @@ def fake_day(hours: int = 8) -> str:
     rows = []
     for i in range(hours * 4):
         t = f"2026-12-07T{8 + i // 4:02d}:{15 * (i % 4):02d}Z"
-        values = ["0.500", "3.0", "0.0"] + ["0.300"] * (len(DAY_COLUMNS) - 4)
+        values = ["0.500", "3.0", "0.0", "120", "0.9"] + ["0.300"] * 20 + ["12"] * (len(DAY_COLUMNS) - 26)
         rows.append(",".join([t, *values]))
     return "\n".join(rows)
 
@@ -35,8 +35,12 @@ def test_real_samples_use_measured_inputs(tmp_path, monkeypatch):
     monkeypatch.setattr(recordings, "REC", tmp_path)
     body = fake_day()
     save_day(date(2026, 12, 7), body, hashlib.md5(body.encode()).hexdigest())
-    s = real_samples(load_recordings(), np.random.default_rng(0))
+    inputs = {"wifi_scale": {a: 24.0 for a in recordings.PARKING_IDS},
+              "scooter_scale": {a: 6.0 for a in recordings.PARKING_IDS}, "wifi_city_scale": 240.0}
+    s = real_samples(load_recordings(), np.random.default_rng(0), inputs)
     assert len(s) > 0
     assert s["anchor"].str.startswith("p__").all()
     assert (s["y"] == 0.3).all() and (s["parking_now"] == 0.5).all()
     assert (s["target"] - s["now"]).dt.total_seconds().max() <= 6 * 3600
+    assert (s["wifi_local"] == 0.5).all() and (s["wifi_city"] == 0.5).all() and (s["scooters_local"] == 2).all()
+    assert (s["bike_level"] == 0.9).all() and (s["live_known"] == 1).all()

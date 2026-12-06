@@ -30,35 +30,36 @@ class Anchor:
 
 ANCHORS: tuple[Anchor, ...] = (
     # --- Die sechs Weihnachtsmaerkte (stadt-muenster.de/weihnachtsmarkt, Saison 2026) ---
-    Anchor("m_lamberti", "Lichtermarkt St. Lamberti", "market", 51.9632, 7.6286, 1.0, 120, closes_early=True),
-    Anchor("m_rathaus", "Weihnachtsmarkt am Rathaus", "market", 51.9617, 7.6279, 0.9, 110),
-    Anchor("m_kiepenkerl", "Kiepenkerl", "market", 51.9647, 7.6263, 0.8, 110),
-    Anchor("m_aegidii", "Aegidiimarkt", "market", 51.9590, 7.6228, 0.9, 120),
-    Anchor("m_giebelhueuskes", "Giebelhüüskesmarkt (Überwasser)", "market", 51.9650, 7.6214, 0.8, 110, closes_early=True),
-    Anchor("m_xms", "X-MS Weihnachtsmarkt (Harsewinkelplatz)", "market", 51.9643, 7.6236, 0.6, 100),
-    # --- Parkhaeuser: Namen exakt wie im Parkleitsystem, Koordinaten aus OpenStreetMap
+    Anchor("m_lamberti", "Lichtermarkt St. Lamberti", "market", 51.9632, 7.6286, 1.0, 160, closes_early=True),
+    Anchor("m_rathaus", "Weihnachtsmarkt am Rathaus", "market", 51.9617, 7.6279, 0.9, 150),
+    Anchor("m_kiepenkerl", "Kiepenkerl", "market", 51.9647, 7.6263, 0.8, 150),
+    Anchor("m_aegidii", "Aegidiimarkt", "market", 51.9590, 7.6228, 0.9, 160),
+    Anchor("m_giebelhueuskes", "Giebelhüüskesmarkt (Überwasser)", "market", 51.9650, 7.6214, 0.8, 150, closes_early=True),
+    Anchor("m_xms", "X-MS Weihnachtsmarkt (Harsewinkelplatz)", "market", 51.9643, 7.6236, 0.6, 140),
+    # --- Parkhaeuser: Namen exakt wie im Parkleitsystem. In der Heatmap nur schwach gewichtet
+    #     (0.15): ein volles Parkhaus heisst volle Autos, nicht viele Menschen an genau der Stelle., Koordinaten aus OpenStreetMap
     #     (src/lib/sources/parking-locations.ts der App). id = "p__" + Spalten-Slug der App,
     #     so passt parking_occ__<slug> aus der Zeitreihe direkt zum Ort.
-    Anchor("p__parkhaus_cineplex", "Parkhaus Cineplex", "parking", 51.94987, 7.63606, 0.45, 130),
-    Anchor("p__halle_muensterland_p1", "Halle Münsterland P1", "parking", 51.94903, 7.63691, 0.35, 130),
-    Anchor("p__parkhaus_stadthaus_3", "Parkhaus Stadthaus 3", "parking", 51.94939, 7.64103, 0.45, 130),
-    Anchor("p__parkhaus_coesfelder_kreuz", "Parkhaus Coesfelder Kreuz", "parking", 51.96597, 7.60114, 0.35, 130),
-    Anchor("p__parkhaus_alter_steinweg", "Parkhaus Alter Steinweg", "parking", 51.96217, 7.63223, 0.5, 130),
-    Anchor("p__parkplatz_hoerster_platz", "Parkplatz Hörster Platz", "parking", 51.96447, 7.63223, 0.35, 130),
-    Anchor("p__parkhaus_theater", "Parkhaus Theater", "parking", 51.96607, 7.62654, 0.6, 130),
-    Anchor("p__parkplatz_hafenmarkt", "Parkplatz Hafenmarkt", "parking", 51.95251, 7.6447, 0.35, 130),
-    Anchor("p__tiefgarage_hafenmarkt", "Tiefgarage Hafenmarkt", "parking", 51.95186, 7.64513, 0.35, 130),
-    Anchor("p__parkhaus_aegidii", "Parkhaus Aegidii", "parking", 51.96046, 7.62299, 0.7, 130),
-    Anchor("p__parkplatz_georgskommende", "Parkplatz Georgskommende", "parking", 51.9595, 7.61936, 0.35, 130),
-    Anchor("p__parkplatz_busparkplatz", "Parkplatz Busparkplatz", "parking", 51.96574, 7.61689, 0.35, 130),
-    Anchor("p__parkplatz_schlossplatz_nord", "Parkplatz Schlossplatz Nord", "parking", 51.96445, 7.61698, 0.5, 130),
-    Anchor("p__parkplatz_schlossplatz_sued", "Parkplatz Schlossplatz Süd", "parking", 51.96269, 7.61693, 0.5, 130),
-    Anchor("p__parkhaus_bahnhofstrasse", "Parkhaus Bahnhofstraße", "parking", 51.95523, 7.63293, 0.35, 130),
-    Anchor("p__parkhaus_bremer_platz", "Parkhaus Bremer Platz", "parking", 51.95791, 7.6377, 0.35, 130),
-    Anchor("p__parkhaus_engelenschanze", "Parkhaus Engelenschanze", "parking", 51.95576, 7.63145, 0.45, 130),
-    Anchor("p__parkhaus_galeria", "Parkhaus Galeria", "parking", 51.96073, 7.63027, 0.35, 130),
-    Anchor("p__parkhaus_muenster_arkaden", "Parkhaus Münster-Arkaden", "parking", 51.95988, 7.62629, 0.35, 130),
-    Anchor("p__parkhaus_stubengasse", "Parkhaus Stubengasse", "parking", 51.95999, 7.62967, 0.35, 130),
+    Anchor("p__parkhaus_cineplex", "Parkhaus Cineplex", "parking", 51.94987, 7.63606, 0.15, 130),
+    Anchor("p__halle_muensterland_p1", "Halle Münsterland P1", "parking", 51.94903, 7.63691, 0.15, 130),
+    Anchor("p__parkhaus_stadthaus_3", "Parkhaus Stadthaus 3", "parking", 51.94939, 7.64103, 0.15, 130),
+    Anchor("p__parkhaus_coesfelder_kreuz", "Parkhaus Coesfelder Kreuz", "parking", 51.96597, 7.60114, 0.15, 130),
+    Anchor("p__parkhaus_alter_steinweg", "Parkhaus Alter Steinweg", "parking", 51.96217, 7.63223, 0.15, 130),
+    Anchor("p__parkplatz_hoerster_platz", "Parkplatz Hörster Platz", "parking", 51.96447, 7.63223, 0.15, 130),
+    Anchor("p__parkhaus_theater", "Parkhaus Theater", "parking", 51.96607, 7.62654, 0.15, 130),
+    Anchor("p__parkplatz_hafenmarkt", "Parkplatz Hafenmarkt", "parking", 51.95251, 7.6447, 0.15, 130),
+    Anchor("p__tiefgarage_hafenmarkt", "Tiefgarage Hafenmarkt", "parking", 51.95186, 7.64513, 0.15, 130),
+    Anchor("p__parkhaus_aegidii", "Parkhaus Aegidii", "parking", 51.96046, 7.62299, 0.15, 130),
+    Anchor("p__parkplatz_georgskommende", "Parkplatz Georgskommende", "parking", 51.9595, 7.61936, 0.15, 130),
+    Anchor("p__parkplatz_busparkplatz", "Parkplatz Busparkplatz", "parking", 51.96574, 7.61689, 0.15, 130),
+    Anchor("p__parkplatz_schlossplatz_nord", "Parkplatz Schlossplatz Nord", "parking", 51.96445, 7.61698, 0.15, 130),
+    Anchor("p__parkplatz_schlossplatz_sued", "Parkplatz Schlossplatz Süd", "parking", 51.96269, 7.61693, 0.15, 130),
+    Anchor("p__parkhaus_bahnhofstrasse", "Parkhaus Bahnhofstraße", "parking", 51.95523, 7.63293, 0.15, 130),
+    Anchor("p__parkhaus_bremer_platz", "Parkhaus Bremer Platz", "parking", 51.95791, 7.6377, 0.15, 130),
+    Anchor("p__parkhaus_engelenschanze", "Parkhaus Engelenschanze", "parking", 51.95576, 7.63145, 0.15, 130),
+    Anchor("p__parkhaus_galeria", "Parkhaus Galeria", "parking", 51.96073, 7.63027, 0.15, 130),
+    Anchor("p__parkhaus_muenster_arkaden", "Parkhaus Münster-Arkaden", "parking", 51.95988, 7.62629, 0.15, 130),
+    Anchor("p__parkhaus_stubengasse", "Parkhaus Stubengasse", "parking", 51.95999, 7.62967, 0.15, 130),
     # --- Einkaufsstrassen ---
     Anchor("s_ludgeri", "Ludgeristraße", "shopping", 51.9600, 7.6280, 0.9, 130),
     Anchor("s_salz", "Salzstraße", "shopping", 51.9615, 7.6310, 0.7, 130),
@@ -83,6 +84,17 @@ ANCHORS: tuple[Anchor, ...] = (
     Anchor("b_gartenstr", "Radzählstelle Gartenstraße", "bike", 51.9700, 7.6360, 0.4, 150),
     Anchor("b_hammer", "Radzählstelle Hammer Straße", "bike", 51.9500, 7.6290, 0.4, 150),
 )
+
+# --- Live-Eingaben ab v1.1 (die App rechnet sie genauso; Werte landen im Modell-Bundle) ---
+LOCAL_RADIUS_M = 250  # WLAN-Geraete und Leihroller im Umkreis eines Ortes
+# Eingaben sind RELATIV: Zaehlwert / "voll"-Wert des Ortes (95. Perzentil der echten Aufzeichnung).
+# Solange fuer einen Ort noch kein echter Massstab existiert, bekommt das Modell einen neutralen
+# Wert (den typischen Wert) – WLAN/Roller wirken dort dann einfach noch nicht.
+SCALE_MIN = 3.0  # kleinster Massstab, damit 1 Geraet nicht gleich "voll" bedeutet
+WIFI_CITY_SCALE_MIN = 50.0
+INPUT_CAP = 3.0
+# Radverkehr gestern relativ zum typischen Tag: Median der Tagessummen Nov/Dez 2023-2025
+BIKE_REFERENCE = {"100035541": 12042.0, "100031297": 14903.0}  # Neutor, Promenade
 
 # Verzeichnisnamen im Repository der Stadt (site_min.json)
 BIKE_STATIONS = {

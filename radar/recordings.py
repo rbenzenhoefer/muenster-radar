@@ -27,13 +27,22 @@ from radar.features import MAX_HORIZON_H
 
 ROOT = Path(__file__).resolve().parents[1]
 REC = ROOT / "data" / "recordings"
-INPUT_COLUMNS = ("parking_occupancy", "weather_temperature_c", "weather_precipitation_mm")
+INPUT_COLUMNS = (
+    "parking_occupancy",
+    "weather_temperature_c",
+    "weather_precipitation_mm",
+    "wifi_clients",  # WLAN-Geraete im 1-km-Umkreis (= Eingabe wifi_city)
+    "radar_bike_level",  # Radverkehr gestern relativ zu normal (ab v1.1 von der App aufgezeichnet)
+)
 PARKING_IDS = {a.id for a in ANCHORS if a.kind == "parking"}
+# Je Ort aufgezeichnete Live-Eingaben (ab v1.1), fuer alle Orte: daraus entstehen die
+# "voll"-Massstaebe je Ort; als Trainingszeilen dienen die Parkhaeuser (nur dort gibt es Zielwerte)
+LOCAL_INPUTS = tuple(f"radar_{kind}__{a.id}" for a in ANCHORS for kind in ("wifi", "scooters"))
 
 
 # Feste Spaltenreihenfolge der Tagesdateien: kompakt, damit eine Tagesabfrage klein bleibt
 LOT_SLUGS = tuple(sorted(a.id.removeprefix("p__") for a in ANCHORS if a.kind == "parking"))
-DAY_COLUMNS = ("time_utc", *INPUT_COLUMNS, *(f"parking_occ__{s}" for s in LOT_SLUGS))
+DAY_COLUMNS = ("time_utc", *INPUT_COLUMNS, *(f"parking_occ__{s}" for s in LOT_SLUGS), *LOCAL_INPUTS)
 
 
 def export_sql(day: date) -> str:
@@ -82,7 +91,35 @@ def load_recordings() -> pd.DataFrame:
     return wide[~wide.index.duplicated(keep="last")].sort_index()
 
 
-def real_samples(wide: pd.DataFrame, rng: np.random.Generator, per_slot: int = 3) -> pd.DataFrame:
+def real_input_days(wide: pd.DataFrame) -> int:
+    """An wie vielen Tagen die App die v1.1-Eingaben (WLAN/Roller je Ort) schon aufgezeichnet hat."""
+    cols = [c for c in wide.columns if c.startswith("radar_wifi__")] if not wide.empty else []
+    if not cols:
+        return 0
+    has = wide[cols].notna().any(axis=1)
+    return int(pd.Series(wide.index[has].date).nunique())
+
+
+def scales(wide: pd.DataFrame) -> dict:
+    """'Voll'-Massstab je Ort = 95. Perzentil der echten Zaehlwerte (erst ab einem Tag Daten)."""
+    from radar.config import SCALE_MIN, WIFI_CITY_SCALE_MIN
+
+    out: dict = {"wifi_scale": {}, "scooter_scale": {}}
+    if real_input_days(wide) < 1:
+        return out
+    for a in ANCHORS:
+        for kind, key in (("wifi", "wifi_scale"), ("scooters", "scooter_scale")):
+            col = f"radar_{kind}__{a.id}"
+            if col in wide and wide[col].notna().sum() >= 48 and wide[col].max() > 0:
+                out[key][a.id] = round(max(SCALE_MIN, float(wide[col].quantile(0.95))), 2)
+    if "wifi_clients" in wide and wide["wifi_clients"].notna().sum() >= 48:
+        out["wifi_city_scale"] = round(max(WIFI_CITY_SCALE_MIN, float(wide["wifi_clients"].quantile(0.95))), 1)
+    return out
+
+
+def real_samples(
+    wide: pd.DataFrame, rng: np.random.Generator, inputs: dict | None = None, per_slot: int = 3
+) -> pd.DataFrame:
     """Trainingszeilen aus echten Messungen, gleiche Spalten wie train.build_samples.
 
     Ziel: Belegung eines Parkhauses zur Zielzeit. Eingabe "jetzt": gemessene Gesamtbelegung
@@ -111,5 +148,30 @@ def real_samples(wide: pd.DataFrame, rng: np.random.Generator, per_slot: int = 3
     s["precip_mm"] = rain.reindex(s["target"]).to_numpy() if len(rain) else np.nan
     s["temp_c"] = s["temp_c"].fillna(4.0)  # fehlt das Wetter kurz, Saisonmittel statt Zeile verwerfen
     s["precip_mm"] = s["precip_mm"].fillna(0.0)
+    # v1.1-Eingaben zum Zeitpunkt JETZT, relativ wie in der App (radar.features.live_relative);
+    # fehlen sie (Aufzeichnung vor dem Update), wird die Zeile verworfen
+    from radar.features import live_relative
+
+    inputs = inputs or {}
+    key_rows = wide.reindex(s["now"])
+    raw_city = key_rows["wifi_clients"].to_numpy() if "wifi_clients" in wide else np.full(len(s), np.nan)
+    s["bike_level"] = key_rows["radar_bike_level"].to_numpy() if "radar_bike_level" in wide else np.nan
+    raw_wifi = np.full(len(s), np.nan)
+    raw_scoot = np.full(len(s), np.nan)
+    for anchor in s["anchor"].unique():
+        rows = (s["anchor"] == anchor).to_numpy()
+        for kind, target in (("wifi", raw_wifi), ("scooters", raw_scoot)):
+            name = f"radar_{kind}__{anchor}"
+            if name in wide:
+                target[rows] = wide[name].reindex(s.loc[rows, "now"]).to_numpy()
+    rel = [
+        live_relative(inputs, a, w, sc, c) if not (np.isnan(w) or np.isnan(sc) or np.isnan(c)) else (np.nan,) * 4
+        for a, w, sc, c in zip(s["anchor"], raw_wifi, raw_scoot, raw_city)
+    ]
+    cols = ("wifi_local", "wifi_city", "scooters_local", "live_known")
+    for col, values in zip(cols, zip(*rel) if rel else [()] * 4):
+        s[col] = np.array(values, dtype=float)
     s["season"] = 9999  # Kennzeichen "echt"
-    return s.dropna(subset=["parking_now", "y"]).reset_index(drop=True)
+    return s.dropna(
+        subset=["parking_now", "y", "wifi_city", "bike_level", "wifi_local", "scooters_local"]
+    ).reset_index(drop=True)

@@ -34,6 +34,28 @@ export interface ModelBundle {
   readonly kinds: ReadonlyArray<Kind>;
   readonly anchors: ReadonlyArray<Anchor>;
   readonly metrics: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  /** Live inputs since v1.1: how the app turns raw counts into model inputs. */
+  readonly inputs: InputSpec;
+}
+
+export interface InputSpec {
+  readonly local_radius_m: number;
+  readonly cap: number;
+  /** Bike counting station id -> typical daily total. */
+  readonly bike_reference: Readonly<Record<string, number>>;
+  /** "platzhalter": WLAN/scooter effect learned from invented data; "echt": from recordings only. */
+  readonly phase: string;
+  /** Filled by the nightly job from recordings: anchor id -> count that means "full" there. */
+  readonly wifi_scale?: Readonly<Record<string, number>>;
+  readonly scooter_scale?: Readonly<Record<string, number>>;
+  /** WLAN devices in the Altstadt that mean "full". */
+  readonly wifi_city_scale?: number;
+}
+
+/** Raw live counts around one anchor (devices / parked scooters within local_radius_m). */
+export interface LocalCounts {
+  readonly wifi: number;
+  readonly scooters: number;
 }
 
 /** Wall-clock time in Münster; the model was trained on local time. */
@@ -51,6 +73,12 @@ export interface Conditions {
   readonly precipMm: number;
   /** Mean occupancy 0..1 of the car parks right now (live). */
   readonly parkingNow: number;
+  /** WLAN devices in the whole Altstadt right now (column wifi_clients). */
+  readonly wifiCity: number;
+  /** Yesterday's bike traffic relative to a normal day (1 = normal). */
+  readonly bikeLevel: number;
+  /** Raw counts around each anchor right now; missing anchors count as 0. */
+  readonly local: ReadonlyMap<string, LocalCounts>;
 }
 
 // ---------------------------------------------------------------- calendar
@@ -177,7 +205,35 @@ export function featureVector(
   x[o + 1] = c.parkingNow;
   o += 2;
   x.set(harmonics((((h - horizonH) % 24) + 24) % 24), o);
+  o += 4;
+  const rel = relativeInputs(bundle.inputs, anchor.id, c);
+  const cap = bundle.inputs.cap;
+  x[o] = Math.min(cap, rel.wifiLocal);
+  x[o + 1] = Math.min(cap, rel.wifiCity);
+  x[o + 2] = Math.min(cap, rel.scootersLocal);
+  x[o + 3] = Math.min(cap, c.bikeLevel);
+  x[o + 4] = rel.known;
   return x;
+}
+
+/**
+ * Raw counts -> relative inputs (count / "full" value of the place).
+ * Without a real scale for this place (before the nightly job has seen data) all three are 0 and
+ * known = 0: the model then estimates without WLAN/scooters, as it was trained to.
+ */
+export function relativeInputs(
+  spec: InputSpec,
+  anchorId: string,
+  c: Conditions,
+): { wifiLocal: number; wifiCity: number; scootersLocal: number; known: number } {
+  const local = c.local.get(anchorId);
+  const ws = spec.wifi_scale?.[anchorId];
+  const ss = spec.scooter_scale?.[anchorId];
+  const cs = spec.wifi_city_scale;
+  if (ws === undefined || ss === undefined || cs === undefined || ws <= 0 || ss <= 0 || cs <= 0) {
+    return { wifiLocal: 0, wifiCity: 0, scootersLocal: 0, known: 0 };
+  }
+  return { wifiLocal: (local?.wifi ?? 0) / ws, wifiCity: c.wifiCity / cs, scootersLocal: (local?.scooters ?? 0) / ss, known: 1 };
 }
 
 export function forward(bundle: ModelBundle, features: Float64Array): number {
@@ -223,6 +279,64 @@ export function forecastAll(
   }));
 }
 
+// ---------------------------------------------------------------- live inputs
+
+const EARTH_RADIUS_M = 6_371_000;
+
+export function distanceM(aLat: number, aLng: number, bLat: number, bLng: number): number {
+  const rad = Math.PI / 180;
+  const dLat = (bLat - aLat) * rad;
+  const dLng = (bLng - aLng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
+}
+
+export interface PointCount {
+  readonly lat: number;
+  readonly lng: number;
+  /** devices at a WLAN node, or 1 for one scooter */
+  readonly count: number;
+}
+
+/** Raw WLAN devices and parked scooters within local_radius_m of every anchor. */
+export function localCounts(
+  bundle: ModelBundle,
+  wifiNodes: ReadonlyArray<PointCount>,
+  scooters: ReadonlyArray<PointCount>,
+): Map<string, LocalCounts> {
+  const r = bundle.inputs.local_radius_m;
+  const near = (anchor: Anchor, points: ReadonlyArray<PointCount>): number =>
+    points.reduce((sum, p) => (distanceM(anchor.lat, anchor.lng, p.lat, p.lng) <= r ? sum + p.count : sum), 0);
+  return new Map(bundle.anchors.map((a) => [a.id, { wifi: near(a, wifiNodes), scooters: near(a, scooters) }]));
+}
+
+/** Yesterday's bike traffic: mean over stations of (daily total / typical total); 1 when unknown. */
+export function bikeLevel(
+  bundle: ModelBundle,
+  stations: ReadonlyArray<{ readonly id: string; readonly lastDayTotal: number | null }>,
+): number {
+  const ratios = stations.flatMap((st) => {
+    const reference = bundle.inputs.bike_reference[st.id];
+    return reference === undefined || st.lastDayTotal === null ? [] : [st.lastDayTotal / reference];
+  });
+  return ratios.length === 0 ? 1 : ratios.reduce((a, b) => a + b, 0) / ratios.length;
+}
+
+/**
+ * Measured crowding from WLAN for places that have a real scale (filled by the nightly job):
+ * devices now / devices at "full". Used with assimilate(..., strength 0.5) for markets & streets.
+ */
+export function wifiMeasured(bundle: ModelBundle, local: ReadonlyMap<string, LocalCounts>): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const [id, reference] of Object.entries(bundle.inputs.wifi_scale ?? {})) {
+    const counts = local.get(id);
+    if (counts !== undefined && reference > 0) {
+      out.set(id, Math.min(1, counts.wifi / reference));
+    }
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- heatmap + flow
 
 export interface Grid {
@@ -240,8 +354,48 @@ export interface Grid {
 export const DEFAULT_BOUNDS = { south: 51.945, west: 7.605, north: 51.975, east: 7.65 } as const;
 const M_PER_DEG_LAT = 111_320;
 
+export interface HeatSource {
+  readonly lat: number;
+  readonly lng: number;
+  readonly amp: number;
+  readonly radius_m: number;
+}
+
+/** Model part: every anchor radiates value x weight. */
+export function anchorSources(forecasts: ReadonlyArray<AnchorForecast>): Array<HeatSource> {
+  return forecasts.map(({ anchor, value }) => ({
+    lat: anchor.lat,
+    lng: anchor.lng,
+    amp: value * anchor.weight,
+    radius_m: anchor.radius_m,
+  }));
+}
+
+/**
+ * Background of the whole Altstadt, so the map is not just spots: a wide, flat glow around the
+ * Prinzipalmarkt that follows the mean crowding of markets and shopping streets.
+ */
+export function cityBackground(forecasts: ReadonlyArray<AnchorForecast>): HeatSource {
+  const central = forecasts.filter((f) => f.anchor.kind === "market" || f.anchor.kind === "shopping");
+  const mean = central.reduce((sum, f) => sum + f.value, 0) / Math.max(1, central.length);
+  return { lat: 51.9622, lng: 7.6262, amp: 0.35 * mean, radius_m: 480 };
+}
+
+/** Devices at one Freifunk node that count as a "full" glow on the map. */
+export const WIFI_NODE_FULL = 10;
+
+/** Measured part: each WLAN node glows with its device count (only for "now" and the past). */
+export function wifiSources(bundle: ModelBundle, nodes: ReadonlyArray<PointCount>, fade = 1): Array<HeatSource> {
+  return nodes.map((n) => ({
+    lat: n.lat,
+    lng: n.lng,
+    amp: 0.5 * fade * Math.min(1.5, n.count / WIFI_NODE_FULL),
+    radius_m: 90,
+  }));
+}
+
 export function heatGrid(
-  forecasts: ReadonlyArray<AnchorForecast>,
+  sources: ReadonlyArray<HeatSource>,
   bounds: { south: number; west: number; north: number; east: number } = DEFAULT_BOUNDS,
   cellM = 60,
 ): Grid {
@@ -251,14 +405,14 @@ export function heatGrid(
   const rows = Math.ceil((bounds.north - bounds.south) / dLat);
   const cols = Math.ceil((bounds.east - bounds.west) / dLng);
   const values = new Float64Array(rows * cols);
-  for (const { anchor, value } of forecasts) {
-    const amp = value * anchor.weight;
+  for (const source of sources) {
+    const amp = source.amp;
     if (amp <= 0.001) {
       continue;
     }
-    const r0 = (anchor.lat - bounds.south) / dLat;
-    const c0 = (anchor.lng - bounds.west) / dLng;
-    const sigmaCells = anchor.radius_m / cellM;
+    const r0 = (source.lat - bounds.south) / dLat;
+    const c0 = (source.lng - bounds.west) / dLng;
+    const sigmaCells = source.radius_m / cellM;
     const reach = Math.ceil(3 * sigmaCells);
     for (let r = Math.max(0, Math.floor(r0 - reach)); r <= Math.min(rows - 1, Math.ceil(r0 + reach)); r += 1) {
       for (let c = Math.max(0, Math.floor(c0 - reach)); c <= Math.min(cols - 1, Math.ceil(c0 + reach)); c += 1) {
@@ -342,14 +496,16 @@ export function flowAt(earlier: Grid, later: Grid, lat: number, lng: number): { 
  * (half-life ~1.4 h), so "today is busier than usual" carries into the next hours.
  *
  * modelNow: model value of each anchor at horizon 0; measuredNow: live value per anchor id.
+ * strength < 1 for proxies (WLAN devices are only a sample of the people there): 0.5 = halfway.
  */
 export function assimilate(
   forecasts: ReadonlyArray<AnchorForecast>,
   modelNow: ReadonlyArray<AnchorForecast>,
   measuredNow: ReadonlyMap<string, number>,
   horizonH: number,
+  strength = 1,
 ): ReadonlyArray<AnchorForecast> {
-  const weight = Math.exp(-Math.max(0, horizonH) / 2);
+  const weight = strength * Math.exp(-Math.max(0, horizonH) / 2);
   const now = new Map(modelNow.map((f) => [f.anchor.id, f.value]));
   return forecasts.map((f) => {
     const measured = measuredNow.get(f.anchor.id);

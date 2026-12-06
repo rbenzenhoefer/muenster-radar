@@ -51,11 +51,15 @@ Für den TypeScript-Test braucht es Node 22.18 oder neuer (`node ts/radarModel.t
 - **Parkhausbelegung jetzt**: das Live-Signal. Ist heute mehr los als üblich, sieht das Modell es hier.
 - Vorhersageabstand h (0–6 h)
 
-**Aufbau:** Mehrschichtiges Perzeptron 75 → 32 → 16 → 1 mit ReLU (scikit-learn), danach int8-quantisiert (rund 3.000 Gewichte, 20 KB). Warum so klein? Es läuft ohne Server direkt im Browser, und die App kann es als Quelltext mitliefern.
+**Seit v1.1 zusätzlich als Live-Eingaben:** WLAN-Geräte und abgestellte Leihroller im 250-m-Umkreis jedes Ortes, WLAN-Geräte in der ganzen Altstadt und der Radverkehr von gestern (echt, relativ zu einem normalen Tag). WLAN und Roller gehen *relativ* ein: Zählwert geteilt durch den „voll“-Wert dieses Ortes, den der Nachtlauf aus den echten Aufzeichnungen bestimmt. Solange es für einen Ort noch keinen solchen Maßstab gibt, sagt die Eingabe `live_known = 0` dem Modell „unbekannt“, und es schätzt ohne sie. Dafür hat es im Training ein Drittel der Zeilen ohne diese Werte gesehen.
+
+**Platzhalter → echt:** Wie WLAN und Roller mit dem Andrang zusammenhängen, lernt das Modell vorerst aus erfundenen, plausiblen Beispielverläufen (`simulate.py`, `synthetic_inputs`). Liegen 7 Tage echte Aufzeichnung vor, löscht der Nachtlauf diese Platzhalter: Alle simulierten Zeilen gelten dann als „WLAN/Roller unbekannt“, und die Bedeutung lernt das Modell nur noch aus echten Daten (`inputs.phase` im Modell zeigt den Stand).
+
+**Aufbau:** Mehrschichtiges Perzeptron 80 → 32 → 16 → 1 mit ReLU (scikit-learn), danach int8-quantisiert (rund 3.100 Gewichte, 21 KB). Warum so klein? Es läuft ohne Server direkt im Browser, und die App kann es als Quelltext mitliefern.
 
 **Live-Korrektur in der App:** Wo es eine echte Messung gibt (Parkhäuser), wird das Modell auf den Messwert gezogen. Die Abweichung klingt mit der Vorhersagezeit ab (Halbwertszeit etwa 1,4 h). Das ist eine einfache Form der Datenassimilation, wie sie auch Wettermodelle nutzen.
 
-**Heatmap und Strömung:** Jeder Ort strahlt seinen Andrang als Gauß-Glocke (Radius 100–200 m) auf ein 60-m-Raster. Die Strömung ist der Gradient der *Änderung* zwischen zwei Zeitpunkten: Pfeile zeigen dorthin, wo es voller wird, und weg von dort, wo es sich leert.
+**Heatmap und Strömung:** Jeder Ort strahlt seinen Andrang als Gauß-Glocke (Radius 100–200 m) auf ein 60-m-Raster. Parkhäuser nur schwach (ein volles Parkhaus heißt volle Autos, nicht viele Menschen genau dort). Dazu kommen ein flächiger Schein über der ganzen Altstadt, der dem mittleren Andrang an Märkten und Einkaufsstraßen folgt, und die gemessenen WLAN-Knoten als eigene kleine Quellen. Die Strömung ist der Gradient der *Änderung* zwischen zwei Zeitpunkten: Pfeile zeigen dorthin, wo es voller wird, und weg von dort, wo es sich leert.
 
 ## Was ist echt, was ist erfunden? (bitte so kommunizieren)
 

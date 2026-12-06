@@ -43,13 +43,19 @@ def test_featurize_equals_reference():
                 "temp_c": float(rng.normal(3, 3)),
                 "precip_mm": float(abs(rng.normal(0, 1))),
                 "parking_now": float(rng.random()),
+                "wifi_local": float(rng.uniform(0, 4)),
+                "wifi_city": float(rng.uniform(0, 4)),
+                "scooters_local": float(rng.uniform(0, 4)),
+                "bike_level": float(rng.uniform(0.2, 1.5)),
+                "live_known": float(rng.integers(0, 2)),
             }
         )
     frame = pd.DataFrame(rows)
     fast = featurize(frame)
     for i, r in frame.iterrows():
         ref = feature_vector(
-            r["anchor"], r["target"].to_pydatetime(), r["h"], r["temp_c"], r["precip_mm"], r["parking_now"]
+            r["anchor"], r["target"].to_pydatetime(), r["h"], r["temp_c"], r["precip_mm"], r["parking_now"],
+            r["wifi_local"], r["wifi_city"], r["scooters_local"], r["bike_level"], r["live_known"],
         )
         assert ref.shape == (N_FEATURES,)
         np.testing.assert_allclose(fast[i], ref, atol=1e-5, err_msg=f"Zeile {i}")

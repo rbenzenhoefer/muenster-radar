@@ -14,6 +14,7 @@ Das Modell muss besser sein, weil es zusaetzlich Wetter und den heutigen Stadtpu
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 
@@ -21,9 +22,19 @@ import numpy as np
 import pandas as pd
 from sklearn.neural_network import MLPRegressor
 
-from radar.config import ANCHORS, KINDS, any_market_open, market_open, shops_open
+from radar.config import (
+    ANCHORS,
+    BIKE_REFERENCE,
+    INPUT_CAP,
+    KINDS,
+    LOCAL_RADIUS_M,
+    any_market_open,
+    market_open,
+    shops_open,
+)
 from radar.features import ANCHOR_INDEX, FEATURE_NAMES, MAX_HORIZON_H, N_FEATURES, feature_vector
-from radar.recordings import load_recordings, real_samples
+from radar.features import live_relative
+from radar.recordings import load_recordings, real_input_days, real_samples, scales
 
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
@@ -33,13 +44,17 @@ SEED = 42
 HORIZONS = np.arange(0, MAX_HORIZON_H + 0.01, 0.25)  # 0, 15 min, ... 6 h
 SAMPLES_PER_SLOT = 3
 HIDDEN = (32, 16)
+UNKNOWN_SHARE = 1 / 3
+REAL_INPUT_DAYS = 7  # ab so vielen Tagen echter WLAN-/Roller-Aufzeichnung fliegen die erfundenen raus
 REAL_REPEAT = 5  # echte Zeilen zaehlen 5-fach, sonst gehen sie zwischen 250k simulierten unter
 GATE_TOLERANCE = 1.02  # auf echten Daten: neues Modell hoechstens 2 % schlechter als das laufende
 VAL_ONLY_TOLERANCE = 1.05  # ohne genug echte Testdaten: auf der Simulation hoechstens 5 % schlechter
 VAL_GUARD = 1.25  # mit echten Daten darf die Simulation schlechter werden (die Realitaet weicht ab), aber nicht beliebig  # klein genug, dass die App das Netz als Quelltext mitliefern kann  # je (Zeitpunkt, Ort) drei zufaellige Vorhersageabstaende
 
 
-def build_samples(activity: pd.DataFrame, context: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+def build_samples(
+    activity: pd.DataFrame, context: pd.DataFrame, inputs: pd.DataFrame, rng: np.random.Generator
+) -> pd.DataFrame:
     """Paare (jetzt, Ort, h) -> Andrang zur Zielzeit jetzt+h, mit allen Merkmalen."""
     ctx = context.set_index("time")
     wide = activity.pivot_table(index="time", columns="anchor", values="activity")
@@ -59,6 +74,17 @@ def build_samples(activity: pd.DataFrame, context: pd.DataFrame, rng: np.random.
     s["temp_c"] = ctx["temp_c"].reindex(s["target"]).to_numpy()
     s["precip_mm"] = ctx["precip_mm"].reindex(s["target"]).to_numpy()
     s["season"] = ctx["season"].reindex(s["target"]).to_numpy()
+    # v1.1-Eingaben gelten JETZT (zum Zeitpunkt der Vorhersage), nicht zur Zielzeit
+    local = inputs.set_index(["time", "anchor"])
+    key = pd.MultiIndex.from_arrays([s["now"], s["anchor"]])
+    s["wifi_local"] = local["wifi_local"].reindex(key).to_numpy()
+    s["scooters_local"] = local["scooters_local"].reindex(key).to_numpy()
+    s["wifi_city"] = ctx["wifi_city"].reindex(s["now"]).to_numpy()
+    s["bike_level"] = ctx["bike_level"].reindex(s["now"]).to_numpy()
+    # Ein Drittel der Zeilen ohne WLAN/Roller ("unbekannt"), damit das Modell auch ohne sie schaetzen kann
+    unknown = rng.random(len(s)) < UNKNOWN_SHARE
+    s["live_known"] = (~unknown).astype(float)
+    s.loc[unknown, ["wifi_local", "wifi_city", "scooters_local"]] = 0.0
     return s.dropna().reset_index(drop=True)
 
 
@@ -107,6 +133,12 @@ def featurize(s: pd.DataFrame) -> np.ndarray:
     o += 2
     ang = 2 * np.pi * ((hour - s["h"].to_numpy()) % 24) / 24
     x[:, o : o + 4] = np.c_[np.sin(ang), np.cos(ang), np.sin(2 * ang), np.cos(2 * ang)]
+    o += 4
+    x[:, o] = np.minimum(INPUT_CAP, s["wifi_local"].to_numpy())
+    x[:, o + 1] = np.minimum(INPUT_CAP, s["wifi_city"].to_numpy())
+    x[:, o + 2] = np.minimum(INPUT_CAP, s["scooters_local"].to_numpy())
+    x[:, o + 3] = np.minimum(INPUT_CAP, s["bike_level"].to_numpy())
+    x[:, o + 4] = s["live_known"].to_numpy()
     return x
 
 
@@ -171,7 +203,8 @@ def main() -> None:
     started = time.time()
     activity = pd.read_csv(PROC / "activity.csv.gz", parse_dates=["time"])
     context = pd.read_csv(PROC / "context.csv.gz", parse_dates=["time"])
-    samples = build_samples(activity, context, rng)
+    inputs = pd.read_csv(PROC / "inputs.csv.gz", parse_dates=["time"])
+    samples = build_samples(activity, context, inputs, rng)
     print(f"Stichproben: {len(samples):,}  ({time.time() - started:.0f} s)")
 
     splits = {"train": [2023, 2024], "val": [2025], "test": [2026]}
@@ -180,8 +213,20 @@ def main() -> None:
     parts["train"] = parts["train"].sample(min(250_000, len(parts["train"])), random_state=SEED)
 
     # Echte Aufzeichnungen der App: Training + zurueckgehaltener juengster Abschnitt als ehrlicher Test
-    real = real_samples(load_recordings(), rng)
+    recordings = load_recordings()
+    input_spec = scales(recordings)
+    real = real_samples(recordings, rng, input_spec)
     real_train, real_hold = split_real(real)
+    # Erfundene WLAN-/Roller-Verlaeufe sind nur Platzhalter, damit man sieht, wie es mit echten
+    # Zahlen aussaehe. Sobald genug echte da sind, werden sie geloescht: alle simulierten Zeilen
+    # gelten dann als "WLAN/Roller unbekannt" – was die Zahlen bedeuten, lernt das Modell nur noch
+    # aus den echten Aufzeichnungen.
+    phase = "echt" if real_input_days(recordings) >= REAL_INPUT_DAYS else "platzhalter"
+    if phase == "echt":
+        for split in ("train", "val", "test"):
+            parts[split]["live_known"] = 0.0
+            parts[split][["wifi_local", "wifi_city", "scooters_local"]] = 0.0
+    print(f"WLAN/Roller-Eingaben: {phase} ({real_input_days(recordings)} Tage echte Aufzeichnung)")
     if len(real_train):
         parts["train"] = pd.concat([parts["train"]] + [real_train] * REAL_REPEAT, ignore_index=True)
     if len(real_hold):
@@ -268,6 +313,13 @@ def main() -> None:
             for a in ANCHORS
         ],
         "max_horizon_h": MAX_HORIZON_H,
+        "inputs": {
+            "local_radius_m": LOCAL_RADIUS_M,
+            "cap": INPUT_CAP,
+            "bike_reference": BIKE_REFERENCE,
+            "phase": phase,
+            **input_spec,
+        },
         "metrics": {k: {m: round(v[m], 5) for m in ("mae_model", "mae_baseline", "mae_zero", "n")} for k, v in metrics.items()},
     }
     (MODELS / "candidate.json").write_text(json.dumps(bundle, separators=(",", ":"), ensure_ascii=False))
@@ -276,9 +328,25 @@ def main() -> None:
     # Paritaetsfaelle: Python-Vorhersage fuer feste Eingaben, die der TS-Test nachrechnen muss
     cases = []
     sample = parts["test"].sample(40, random_state=1)
+    case_rng = np.random.default_rng(3)
     for _, r in sample.iterrows():
         target = pd.Timestamp(r["target"]).to_pydatetime()
-        x = feature_vector(r["anchor"], target, r["h"], r["temp_c"], r["precip_mm"], r["parking_now"])
+        # Rohe Zaehlwerte wie in der App, umgerechnet wie in der App -> testet den ganzen Weg
+        raw = {"wifi": float(case_rng.integers(0, 60)), "scooters": float(case_rng.integers(0, 25)),
+               "wifi_city": float(case_rng.integers(20, 400))}
+        # Jeder zweite Fall mit Massstaeben (wie nach den ersten echten Naechten), sonst ohne
+        override = (
+            {"wifi_scale": {r["anchor"]: 20.0}, "scooter_scale": {r["anchor"]: 12.0}, "wifi_city_scale": 250.0}
+            if len(cases) % 2
+            else {}
+        )
+        wl, wc, sl, known = live_relative(
+            {**bundle["inputs"], **override}, r["anchor"], raw["wifi"], raw["scooters"], raw["wifi_city"]
+        )
+        x = feature_vector(
+            r["anchor"], target, r["h"], r["temp_c"], r["precip_mm"], r["parking_now"], wl, wc, sl,
+            r["bike_level"], known,
+        )
         y = float(predict_q(layers, ((x - mean) / std)[None, :])[0])
         cases.append(
             {
@@ -288,6 +356,11 @@ def main() -> None:
                 "temp_c": float(r["temp_c"]),
                 "precip_mm": float(r["precip_mm"]),
                 "parking_now": float(r["parking_now"]),
+                "wifi_raw": raw["wifi"],
+                "scooters_raw": raw["scooters"],
+                "wifi_city_raw": raw["wifi_city"],
+                "inputs_override": override,
+                "bike_level": round(float(r["bike_level"]), 6),
                 "expected": y,
             }
         )
@@ -324,11 +397,13 @@ def gate(bundle: dict, parts: dict, xs: dict) -> dict:
     Parkhauswerten (wenn genug da sind), sonst auf der simulierten Validierung 2025.
     """
     live_path = MODELS / "radar_mlp.json"
+    if os.environ.get("RADAR_FORCE_PROMOTE") == "1":
+        return {"accept": True, "verdict": "uebernommen (manuell)", "reason": "von Hand freigegeben (neue Eingaben)"}
     if not live_path.exists():
         return {"accept": True, "verdict": "neu", "reason": "noch kein laufendes Modell"}
     live = json.loads(live_path.read_text())
-    if live["layers"] == bundle["layers"] and live["mean"] == bundle["mean"]:
-        return {"accept": False, "verdict": "unveraendert", "reason": "gleiche Gewichte wie das laufende Modell"}
+    if live["layers"] == bundle["layers"] and live["mean"] == bundle["mean"] and live.get("inputs") == bundle["inputs"]:
+        return {"accept": False, "verdict": "unveraendert", "reason": "gleiche Gewichte und Massstaebe wie das laufende Modell"}
     if live["feature_names"] != bundle["feature_names"] or [a["id"] for a in live["anchors"]] != [
         a["id"] for a in bundle["anchors"]
     ]:

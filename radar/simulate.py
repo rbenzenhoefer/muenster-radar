@@ -23,7 +23,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from radar.config import ANCHORS, any_market_open, market_open, shops_open
+from radar.config import (
+    ANCHORS,
+    BIKE_REFERENCE,
+    BIKE_STATIONS,
+    CITY_CENTER,
+    any_market_open,
+    market_open,
+    shops_open,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
@@ -152,10 +160,55 @@ def profile(kind: str, t: pd.DatetimeIndex, ctx: pd.DataFrame, anchor, rng) -> n
     raise ValueError(kind)
 
 
+def distance_m(lat: float, lng: float) -> float:
+    dlat = (lat - CITY_CENTER[0]) * 111_320
+    dlng = (lng - CITY_CENTER[1]) * 111_320 * np.cos(np.radians(CITY_CENTER[0]))
+    return float(np.hypot(dlat, dlng))
+
+
+def bike_level_yesterday(bikes: pd.DataFrame, index: pd.DatetimeIndex) -> np.ndarray:
+    """ECHT: Radverkehr des Vortags an Neutor + Promenade relativ zum typischen Tag.
+
+    Genau so rechnet es die App (Tagessumme der Zaehlstelle / Referenz, gemittelt).
+    """
+    by_dir = {v: k for k, v in BIKE_STATIONS.items()}
+    ratios = []
+    for directory, reference in BIKE_REFERENCE.items():
+        daily = bikes[by_dir[directory]].groupby(bikes.index.date).sum(min_count=90)
+        ratios.append(daily / reference)
+    level = pd.concat(ratios, axis=1).mean(axis=1)
+    yesterday = [d - pd.Timedelta(days=1) for d in index.normalize()]
+    return level.reindex([d.date() for d in yesterday]).fillna(1.0).to_numpy()
+
+
+def synthetic_inputs(wide: pd.DataFrame, rng: np.random.Generator, cov_wifi, cov_scoot) -> tuple:
+    """ERFUNDEN, bis echte Aufzeichnungen da sind: WLAN-Geraete und Roller um jeden Ort.
+
+    WLAN folgt dem Andrang am Ort (Geraete buchen sich ein, wo Menschen sind), Roller
+    sammeln sich mit ~30 min Verzoegerung dort, wo Leute angekommen sind. Wie stark,
+    haengt von der (erfundenen) Abdeckung des Ortes ab; ausserhalb 1 km gibt es keine Daten.
+    """
+    act = wide.rolling(2, min_periods=1).mean()
+    n, m = act.shape
+    # Alles relativ zum "voll"-Wert des Ortes (1.0 = so viel wie zu den vollsten Zeiten)
+    wifi = cov_wifi * (0.08 + act.to_numpy()) + rng.normal(0, 0.06, (n, m)) * (cov_wifi > 0)
+    lag = wide.shift(2).bfill().to_numpy()
+    scoot = cov_scoot * (0.35 + 0.6 * lag) + rng.normal(0, 0.08, (n, m)) * (cov_scoot > 0)
+    central = [a.id for a in ANCHORS if distance_m(a.lat, a.lng) <= 1000 and a.kind != "bike"]
+    city = 0.15 + 0.85 * wide[central].mean(axis=1).to_numpy() + rng.normal(0, 0.04, n)
+    as_frame = lambda v: pd.DataFrame(np.clip(v, 0, None), index=wide.index, columns=wide.columns)  # noqa: E731
+    return as_frame(wifi), as_frame(scoot), np.clip(city, 0, None)
+
+
 def main() -> None:
     rng = np.random.default_rng(SEED)
     bikes = load_bikes()
     frames, contexts = [], []
+    cov_rng = np.random.default_rng(SEED + 1)  # Abdeckung je Ort: fest ueber alle Saisons
+    near = np.array([distance_m(a.lat, a.lng) <= 1000 for a in ANCHORS])
+    cov_wifi = np.where(near, cov_rng.uniform(0.6, 1.1, len(ANCHORS)), 0.0)
+    cov_scoot = np.where(near, cov_rng.uniform(0.6, 1.1, len(ANCHORS)), 0.0)
+    input_frames = []
     for year, (start, end) in SEASONS.items():
         end = end or str(bikes.index.max())
         index = pd.date_range(start, end, freq="15min")
@@ -182,7 +235,16 @@ def main() -> None:
         # Live-Signal, das die App wirklich hat: mittlere Belegung aller Parkhaeuser
         parking_cols = [a.id for a in ANCHORS if a.kind == "parking"]
         ctx["parking_now"] = wide[parking_cols].mean(axis=1)
+        wifi_local, scoot_local, wifi_city = synthetic_inputs(wide, rng, cov_wifi, cov_scoot)
+        ctx["wifi_city"] = wifi_city
+        ctx["bike_level"] = bike_level_yesterday(bikes, index)
         ctx["season"] = year
+        inputs = pd.concat(
+            {"wifi_local": wifi_local.stack(future_stack=True), "scooters_local": scoot_local.stack(future_stack=True)},
+            axis=1,
+        )
+        inputs.index.names = ["time", "anchor"]
+        input_frames.append(inputs.reset_index())
         contexts.append(ctx)
         long = wide.stack(future_stack=True).rename("activity").reset_index()
         long.columns = ["time", "anchor", "activity"]
@@ -193,6 +255,7 @@ def main() -> None:
     activity = pd.concat(frames, ignore_index=True).dropna()
     context = pd.concat(contexts).rename_axis("time").reset_index()
     activity.to_csv(PROC / "activity.csv.gz", index=False, float_format="%.4f")
+    pd.concat(input_frames, ignore_index=True).to_csv(PROC / "inputs.csv.gz", index=False, float_format="%.4f")
     context.to_csv(PROC / "context.csv.gz", index=False, float_format="%.4f")
     print(f"-> activity.csv.gz: {len(activity)} Zeilen; context.csv.gz: {len(context)} Zeilen")
 
