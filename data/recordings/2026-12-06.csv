@@ -1,0 +1,7 @@
+time_utc,parking_occupancy,weather_temperature_c,weather_precipitation_mm,parking_occ__halle_muensterland_p1,parking_occ__parkhaus_aegidii,parking_occ__parkhaus_alter_steinweg,parking_occ__parkhaus_bahnhofstrasse,parking_occ__parkhaus_bremer_platz,parking_occ__parkhaus_cineplex,parking_occ__parkhaus_coesfelder_kreuz,parking_occ__parkhaus_engelenschanze,parking_occ__parkhaus_galeria,parking_occ__parkhaus_muenster_arkaden,parking_occ__parkhaus_stadthaus_3,parking_occ__parkhaus_stubengasse,parking_occ__parkhaus_theater,parking_occ__parkplatz_busparkplatz,parking_occ__parkplatz_georgskommende,parking_occ__parkplatz_hafenmarkt,parking_occ__parkplatz_hoerster_platz,parking_occ__parkplatz_schlossplatz_nord,parking_occ__parkplatz_schlossplatz_sued,parking_occ__tiefgarage_hafenmarkt
+2026-12-06T00:15Z,0.262,,,,,,,,,,,,,,,,,,,,,,
+2026-12-06T00:30Z,0.262,,,,,,,,,,,,,,,,,,,,,,
+2026-12-06T00:45Z,0.261,,,,,,,,,,,,,,,,,,,,,,
+2026-12-06T01:00Z,0.263,2.900,0.000,,,,,,,,,,,,,,,,,,,,
+2026-12-06T01:15Z,0.263,,,,,,,,,,,,,,,,,,,,,,
+2026-12-06T01:30Z,0.262,0.900,0.000,0.151,0.089,0.081,0.578,0.537,0.153,,0.476,1.000,0.030,0.028,0.327,0.155,,,,,0.444,,

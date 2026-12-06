@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.pytest_cache/
+data/raw/
+data/processed/
+build/
+reports/predictions_*.csv.gz
+models/candidate*.json

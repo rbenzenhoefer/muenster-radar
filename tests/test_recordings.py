@@ -1,0 +1,42 @@
+"""Aufzeichnungen: md5-Pruefung beim Speichern und Umbau in Trainingszeilen."""
+
+import hashlib
+from datetime import date
+
+import numpy as np
+import pytest
+
+from radar import recordings
+from radar.recordings import DAY_COLUMNS, load_recordings, real_samples, save_day
+
+
+def fake_day(hours: int = 8) -> str:
+    rows = []
+    for i in range(hours * 4):
+        t = f"2026-12-07T{8 + i // 4:02d}:{15 * (i % 4):02d}Z"
+        values = ["0.500", "3.0", "0.0"] + ["0.300"] * (len(DAY_COLUMNS) - 4)
+        rows.append(",".join([t, *values]))
+    return "\n".join(rows)
+
+
+def test_save_checks_md5(tmp_path, monkeypatch):
+    monkeypatch.setattr(recordings, "REC", tmp_path)
+    body = fake_day()
+    with pytest.raises(ValueError):
+        save_day(date(2026, 12, 7), body, "0" * 32)
+    save_day(date(2026, 12, 7), body, hashlib.md5(body.encode()).hexdigest())
+    wide = load_recordings()
+    assert len(wide) == 32
+    # UTC 08:00 ist in Muenster 09:00 (Winterzeit)
+    assert wide.index[0].hour == 9
+
+
+def test_real_samples_use_measured_inputs(tmp_path, monkeypatch):
+    monkeypatch.setattr(recordings, "REC", tmp_path)
+    body = fake_day()
+    save_day(date(2026, 12, 7), body, hashlib.md5(body.encode()).hexdigest())
+    s = real_samples(load_recordings(), np.random.default_rng(0))
+    assert len(s) > 0
+    assert s["anchor"].str.startswith("p__").all()
+    assert (s["y"] == 0.3).all() and (s["parking_now"] == 0.5).all()
+    assert (s["target"] - s["now"]).dt.total_seconds().max() <= 6 * 3600
