@@ -1,0 +1,11 @@
+{
+  "accept": true,
+  "verdict": "uebernommen",
+  "reason": "val: neu 4.49 vs. laufend 4.47 Punkte; Validierung neu 4.49 vs. 4.47",
+  "split": "val",
+  "new": 0.04488635998320936,
+  "old": 0.044749533776107034,
+  "new_val": 0.04488635998320936,
+  "old_val": 0.044749533776107034,
+  "version": "2026-12-07"
+}
