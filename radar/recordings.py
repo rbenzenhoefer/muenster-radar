@@ -43,15 +43,18 @@ LOCAL_INPUTS = tuple(f"radar_{kind}__{a.id}" for a in ANCHORS for kind in ("wifi
 # Feste Spaltenreihenfolge der Tagesdateien: kompakt, damit eine Tagesabfrage klein bleibt
 LOT_SLUGS = tuple(sorted(a.id.removeprefix("p__") for a in ANCHORS if a.kind == "parking"))
 DAY_COLUMNS = ("time_utc", *INPUT_COLUMNS, *(f"parking_occ__{s}" for s in LOT_SLUGS), *LOCAL_INPUTS)
+SQL_BLOCK = 60  # Spalten je concat_ws-Aufruf (Postgres-Grenze: 100 Argumente inkl. Trennzeichen)
 
 
 def export_sql(day: date) -> str:
     """SQL fuer genau einen UTC-Tag. Antwort: eine Zeile mit `csv` (Viertelstunden, feste Spalten,
     ~10 KB) und `md5` darueber, damit beim Abspeichern kein Zeichen verloren gehen kann."""
     start, end = day.isoformat(), (day + timedelta(days=1)).isoformat()
-    cols = ", ".join(
-        f"coalesce(round(avg((\"values\"->>'{c}')::numeric), 3)::text, '')" for c in DAY_COLUMNS[1:]
-    )
+    exprs = [f"coalesce(round(avg((\"values\"->>'{c}')::numeric), 3)::text, '')" for c in DAY_COLUMNS[1:]]
+    # Postgres erlaubt hoechstens 100 Argumente je Funktionsaufruf: Spalten in Bloecke teilen und die
+    # Bloecke verketten. Jeder Block ist nie NULL, die CSV-Zeile bleibt also Zeichen fuer Zeichen gleich.
+    blocks = [exprs[i : i + SQL_BLOCK] for i in range(0, len(exprs), SQL_BLOCK)]
+    cols = ", ".join(f"concat_ws(',', {', '.join(b)})" for b in blocks)
     return f"""with slots as (
   select to_char(date_bin('15 minutes', recorded_at, timestamptz '2026-01-01 00:00+00') at time zone 'UTC',
                  'YYYY-MM-DD"T"HH24:MI"Z"') as t,

@@ -1,97 +1,97 @@
 [
  {
-  "anchor": "m_giebelhueuskes",
-  "target": "2026-11-17T07:15",
-  "horizon_h": 1.75,
-  "temp_c": 0.6,
-  "precip_mm": 0.42,
-  "parking_now": 0.2038,
+  "anchor": "p__parkhaus_coesfelder_kreuz",
+  "target": "2026-11-30T10:30",
+  "horizon_h": 2.75,
+  "temp_c": 6.2,
+  "precip_mm": 1.4,
+  "parking_now": 0.2323,
   "wifi_raw": 48.0,
   "scooters_raw": 2.0,
   "wifi_city_raw": 88.0,
   "inputs_override": {},
-  "bike_level": 1.0039,
-  "expected": 0.0064878065288714315
+  "bike_level": 0.4085,
+  "expected": 0.5334249663610069
  },
  {
-  "anchor": "p__parkhaus_coesfelder_kreuz",
-  "target": "2026-11-23T05:00",
-  "horizon_h": 1.25,
-  "temp_c": -0.9,
+  "anchor": "m_xms",
+  "target": "2026-12-04T16:30",
+  "horizon_h": 3.0,
+  "temp_c": 6.6,
   "precip_mm": 0.0,
-  "parking_now": 0.224,
+  "parking_now": 0.8265,
   "wifi_raw": 14.0,
   "scooters_raw": 4.0,
   "wifi_city_raw": 324.0,
   "inputs_override": {
    "wifi_scale": {
-    "p__parkhaus_coesfelder_kreuz": 20.0
+    "m_xms": 20.0
    },
    "scooter_scale": {
-    "p__parkhaus_coesfelder_kreuz": 12.0
+    "m_xms": 12.0
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 0.4364,
-  "expected": 0.23269381307509077
+  "bike_level": 1.169,
+  "expected": 0.7502640987467513
  },
  {
-  "anchor": "s_salz",
-  "target": "2026-11-16T17:30",
-  "horizon_h": 4.75,
-  "temp_c": 3.8,
-  "precip_mm": 0.36,
-  "parking_now": 0.6366,
+  "anchor": "p__parkhaus_bremer_platz",
+  "target": "2026-11-17T02:45",
+  "horizon_h": 0.0,
+  "temp_c": -0.6,
+  "precip_mm": 0.0,
+  "parking_now": 0.224,
   "wifi_raw": 52.0,
   "scooters_raw": 14.0,
   "wifi_city_raw": 34.0,
   "inputs_override": {},
-  "bike_level": 0.4592,
-  "expected": 0.5118253545362612
+  "bike_level": 1.0039,
+  "expected": 0.24143449452843566
  },
  {
-  "anchor": "p__parkhaus_cineplex",
-  "target": "2026-11-26T15:00",
-  "horizon_h": 3.0,
-  "temp_c": 5.5,
-  "precip_mm": 0.0,
-  "parking_now": 0.5904,
+  "anchor": "p__tiefgarage_hafenmarkt",
+  "target": "2026-11-27T10:45",
+  "horizon_h": 2.5,
+  "temp_c": 6.7,
+  "precip_mm": 0.21,
+  "parking_now": 0.2675,
   "wifi_raw": 5.0,
   "scooters_raw": 8.0,
   "wifi_city_raw": 184.0,
   "inputs_override": {
    "wifi_scale": {
-    "p__parkhaus_cineplex": 20.0
+    "p__tiefgarage_hafenmarkt": 20.0
    },
    "scooter_scale": {
-    "p__parkhaus_cineplex": 12.0
+    "p__tiefgarage_hafenmarkt": 12.0
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 1.1999,
-  "expected": 0.7295180705040989
+  "bike_level": 1.1401,
+  "expected": 0.6441711780937249
  },
  {
-  "anchor": "s_rothenburg",
-  "target": "2026-11-21T18:45",
-  "horizon_h": 5.75,
-  "temp_c": 3.5,
-  "precip_mm": 0.0,
-  "parking_now": 0.8158,
+  "anchor": "p__parkplatz_schlossplatz_nord",
+  "target": "2026-11-19T23:00",
+  "horizon_h": 2.0,
+  "temp_c": -1.4,
+  "precip_mm": 3.55,
+  "parking_now": 0.1758,
   "wifi_raw": 37.0,
   "scooters_raw": 11.0,
   "wifi_city_raw": 120.0,
   "inputs_override": {},
-  "bike_level": 1.0142,
-  "expected": 0.559472010962186
+  "bike_level": 0.988,
+  "expected": 0.1877149115387519
  },
  {
   "anchor": "s_bogen",
-  "target": "2026-12-05T23:45",
-  "horizon_h": 2.75,
-  "temp_c": 4.4,
-  "precip_mm": 0.0,
-  "parking_now": 0.3526,
+  "target": "2026-12-01T11:00",
+  "horizon_h": 1.75,
+  "temp_c": 4.9,
+  "precip_mm": 0.27,
+  "parking_now": 0.2022,
   "wifi_raw": 9.0,
   "scooters_raw": 17.0,
   "wifi_city_raw": 299.0,
@@ -104,393 +104,105 @@
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 1.0737,
-  "expected": 0.015925059539592668
+  "bike_level": 1.0883,
+  "expected": 0.4065687054133793
  },
  {
-  "anchor": "p__parkhaus_coesfelder_kreuz",
-  "target": "2026-11-16T23:45",
-  "horizon_h": 3.0,
-  "temp_c": 0.5,
+  "anchor": "m_lamberti",
+  "target": "2026-11-30T15:30",
+  "horizon_h": 0.25,
+  "temp_c": 7.4,
   "precip_mm": 0.0,
-  "parking_now": 0.1885,
+  "parking_now": 0.7329,
   "wifi_raw": 1.0,
   "scooters_raw": 2.0,
   "wifi_city_raw": 191.0,
   "inputs_override": {},
-  "bike_level": 0.4592,
-  "expected": 0.16991718991023014
+  "bike_level": 0.4085,
+  "expected": 0.4886263538482415
  },
  {
-  "anchor": "p__parkhaus_stadthaus_3",
-  "target": "2026-11-23T01:00",
-  "horizon_h": 3.5,
-  "temp_c": -1.0,
-  "precip_mm": 1.34,
-  "parking_now": 0.2113,
+  "anchor": "b_wolbecker",
+  "target": "2026-11-16T20:30",
+  "horizon_h": 5.25,
+  "temp_c": 2.7,
+  "precip_mm": 1.11,
+  "parking_now": 0.6729,
   "wifi_raw": 23.0,
   "scooters_raw": 22.0,
   "wifi_city_raw": 216.0,
   "inputs_override": {
    "wifi_scale": {
-    "p__parkhaus_stadthaus_3": 20.0
+    "b_wolbecker": 20.0
    },
    "scooter_scale": {
-    "p__parkhaus_stadthaus_3": 12.0
+    "b_wolbecker": 12.0
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 0.6961,
-  "expected": 0.2473144319680568
+  "bike_level": 0.4592,
+  "expected": 0.2656123955778307
  },
  {
-  "anchor": "s_ludgeri",
-  "target": "2026-11-27T04:30",
-  "horizon_h": 1.25,
-  "temp_c": 1.0,
+  "anchor": "p__parkplatz_schlossplatz_sued",
+  "target": "2026-12-06T04:15",
+  "horizon_h": 0.5,
+  "temp_c": 4.4,
   "precip_mm": 0.0,
-  "parking_now": 0.2894,
+  "parking_now": 0.3085,
   "wifi_raw": 25.0,
   "scooters_raw": 10.0,
   "wifi_city_raw": 273.0,
   "inputs_override": {},
-  "bike_level": 1.1401,
-  "expected": 0.025461489297311568
+  "bike_level": 0.7043,
+  "expected": 0.5493317282062053
  },
  {
-  "anchor": "p__parkhaus_stadthaus_3",
-  "target": "2026-12-01T03:15",
-  "horizon_h": 1.25,
-  "temp_c": 2.9,
+  "anchor": "s_rothenburg",
+  "target": "2026-11-22T14:00",
+  "horizon_h": 5.25,
+  "temp_c": 4.4,
   "precip_mm": 0.0,
-  "parking_now": 0.2433,
+  "parking_now": 0.2111,
   "wifi_raw": 35.0,
   "scooters_raw": 4.0,
   "wifi_city_raw": 300.0,
   "inputs_override": {
    "wifi_scale": {
-    "p__parkhaus_stadthaus_3": 20.0
+    "s_rothenburg": 20.0
    },
    "scooter_scale": {
-    "p__parkhaus_stadthaus_3": 12.0
+    "s_rothenburg": 12.0
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 1.0883,
-  "expected": 0.30097197135602843
+  "bike_level": 0.6961,
+  "expected": 0.25536448186346444
  },
  {
-  "anchor": "p__parkhaus_bremer_platz",
-  "target": "2026-11-29T08:00",
-  "horizon_h": 6.0,
-  "temp_c": 3.9,
+  "anchor": "s_bogen",
+  "target": "2026-11-23T07:30",
+  "horizon_h": 1.25,
+  "temp_c": 1.2,
   "precip_mm": 0.0,
-  "parking_now": 0.2551,
+  "parking_now": 0.2198,
   "wifi_raw": 45.0,
   "scooters_raw": 23.0,
   "wifi_city_raw": 318.0,
   "inputs_override": {},
-  "bike_level": 0.7015,
-  "expected": 0.2309694271295914
- },
- {
-  "anchor": "b_neutor",
-  "target": "2026-11-20T19:30",
-  "horizon_h": 3.5,
-  "temp_c": 4.0,
-  "precip_mm": 0.0,
-  "parking_now": 0.8455,
-  "wifi_raw": 17.0,
-  "scooters_raw": 7.0,
-  "wifi_city_raw": 266.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "b_neutor": 20.0
-   },
-   "scooter_scale": {
-    "b_neutor": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 0.9683,
-  "expected": 0.5026961410509291
- },
- {
-  "anchor": "p__parkhaus_coesfelder_kreuz",
-  "target": "2026-11-25T18:45",
-  "horizon_h": 1.5,
-  "temp_c": 2.8,
-  "precip_mm": 0.0,
-  "parking_now": 0.703,
-  "wifi_raw": 39.0,
-  "scooters_raw": 17.0,
-  "wifi_city_raw": 350.0,
-  "inputs_override": {},
-  "bike_level": 1.169,
-  "expected": 0.6974980216131305
- },
- {
-  "anchor": "m_kiepenkerl",
-  "target": "2026-12-01T00:00",
-  "horizon_h": 1.0,
-  "temp_c": 3.1,
-  "precip_mm": 0.0,
-  "parking_now": 0.1828,
-  "wifi_raw": 17.0,
-  "scooters_raw": 23.0,
-  "wifi_city_raw": 20.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "m_kiepenkerl": 20.0
-   },
-   "scooter_scale": {
-    "m_kiepenkerl": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 0.4085,
-  "expected": 0.029828522878488584
- },
- {
-  "anchor": "p__tiefgarage_hafenmarkt",
-  "target": "2026-11-28T23:30",
-  "horizon_h": 3.25,
-  "temp_c": 4.3,
-  "precip_mm": 0.0,
-  "parking_now": 0.5422,
-  "wifi_raw": 4.0,
-  "scooters_raw": 24.0,
-  "wifi_city_raw": 378.0,
-  "inputs_override": {},
-  "bike_level": 0.9652,
-  "expected": 0.2652541506463021
- },
- {
-  "anchor": "p__parkplatz_schlossplatz_nord",
-  "target": "2026-11-24T03:00",
-  "horizon_h": 4.75,
-  "temp_c": -0.5,
-  "precip_mm": 0.0,
-  "parking_now": 0.1952,
-  "wifi_raw": 17.0,
-  "scooters_raw": 3.0,
-  "wifi_city_raw": 139.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "p__parkplatz_schlossplatz_nord": 20.0
-   },
-   "scooter_scale": {
-    "p__parkplatz_schlossplatz_nord": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
   "bike_level": 0.4364,
-  "expected": 0.23820542628268387
- },
- {
-  "anchor": "t_domplatz",
-  "target": "2026-12-02T09:45",
-  "horizon_h": 4.75,
-  "temp_c": 4.1,
-  "precip_mm": 0.0,
-  "parking_now": 0.2305,
-  "wifi_raw": 2.0,
-  "scooters_raw": 22.0,
-  "wifi_city_raw": 271.0,
-  "inputs_override": {},
-  "bike_level": 1.2112,
-  "expected": 0.24799053110365452
- },
- {
-  "anchor": "p__parkhaus_coesfelder_kreuz",
-  "target": "2026-11-23T17:15",
-  "horizon_h": 5.25,
-  "temp_c": 3.7,
-  "precip_mm": 0.11,
-  "parking_now": 0.5932,
-  "wifi_raw": 35.0,
-  "scooters_raw": 6.0,
-  "wifi_city_raw": 199.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "p__parkhaus_coesfelder_kreuz": 20.0
-   },
-   "scooter_scale": {
-    "p__parkhaus_coesfelder_kreuz": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 0.4364,
-  "expected": 0.7620673342355508
- },
- {
-  "anchor": "m_rathaus",
-  "target": "2026-11-28T02:45",
-  "horizon_h": 3.25,
-  "temp_c": 2.1,
-  "precip_mm": 0.0,
-  "parking_now": 0.2456,
-  "wifi_raw": 11.0,
-  "scooters_raw": 19.0,
-  "wifi_city_raw": 200.0,
-  "inputs_override": {},
-  "bike_level": 1.1401,
-  "expected": 0.041159038450512
- },
- {
-  "anchor": "m_aegidii",
-  "target": "2026-11-23T13:30",
-  "horizon_h": 0.5,
-  "temp_c": 5.2,
-  "precip_mm": 0.0,
-  "parking_now": 0.6442,
-  "wifi_raw": 1.0,
-  "scooters_raw": 6.0,
-  "wifi_city_raw": 288.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "m_aegidii": 20.0
-   },
-   "scooter_scale": {
-    "m_aegidii": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 0.4364,
-  "expected": 0.34610155594194836
- },
- {
-  "anchor": "m_giebelhueuskes",
-  "target": "2026-11-20T21:30",
-  "horizon_h": 5.5,
-  "temp_c": 2.1,
-  "precip_mm": 0.43,
-  "parking_now": 0.8455,
-  "wifi_raw": 31.0,
-  "scooters_raw": 9.0,
-  "wifi_city_raw": 116.0,
-  "inputs_override": {},
-  "bike_level": 0.9683,
-  "expected": 0.03293529287756908
- },
- {
-  "anchor": "p__parkhaus_stubengasse",
-  "target": "2026-12-01T07:15",
-  "horizon_h": 3.25,
-  "temp_c": 4.5,
-  "precip_mm": 0.0,
-  "parking_now": 0.2483,
-  "wifi_raw": 5.0,
-  "scooters_raw": 15.0,
-  "wifi_city_raw": 270.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "p__parkhaus_stubengasse": 20.0
-   },
-   "scooter_scale": {
-    "p__parkhaus_stubengasse": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 1.0883,
-  "expected": 0.21668047942351593
- },
- {
-  "anchor": "p__parkhaus_muenster_arkaden",
-  "target": "2026-11-30T02:45",
-  "horizon_h": 2.0,
-  "temp_c": 3.2,
-  "precip_mm": 0.0,
-  "parking_now": 0.2352,
-  "wifi_raw": 31.0,
-  "scooters_raw": 23.0,
-  "wifi_city_raw": 372.0,
-  "inputs_override": {},
-  "bike_level": 0.4085,
-  "expected": 0.23314272451293724
- },
- {
-  "anchor": "p__parkhaus_stubengasse",
-  "target": "2026-11-28T09:15",
-  "horizon_h": 6.0,
-  "temp_c": 4.6,
-  "precip_mm": 0.0,
-  "parking_now": 0.3224,
-  "wifi_raw": 12.0,
-  "scooters_raw": 15.0,
-  "wifi_city_raw": 259.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "p__parkhaus_stubengasse": 20.0
-   },
-   "scooter_scale": {
-    "p__parkhaus_stubengasse": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 0.9652,
-  "expected": 0.3219790811688544
- },
- {
-  "anchor": "t_ludgeriplatz",
-  "target": "2026-12-03T21:45",
-  "horizon_h": 5.5,
-  "temp_c": 4.0,
-  "precip_mm": 0.0,
-  "parking_now": 0.7711,
-  "wifi_raw": 14.0,
-  "scooters_raw": 7.0,
-  "wifi_city_raw": 205.0,
-  "inputs_override": {},
-  "bike_level": 1.2049,
-  "expected": 0.0505553431724573
- },
- {
-  "anchor": "p__parkplatz_hoerster_platz",
-  "target": "2026-11-30T22:45",
-  "horizon_h": 5.5,
-  "temp_c": 3.8,
-  "precip_mm": 0.0,
-  "parking_now": 0.7263,
-  "wifi_raw": 44.0,
-  "scooters_raw": 7.0,
-  "wifi_city_raw": 294.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "p__parkplatz_hoerster_platz": 20.0
-   },
-   "scooter_scale": {
-    "p__parkplatz_hoerster_platz": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 0.4085,
-  "expected": 0.17043860160599672
- },
- {
-  "anchor": "s_ludgeri",
-  "target": "2026-11-21T22:00",
-  "horizon_h": 5.5,
-  "temp_c": 2.2,
-  "precip_mm": 0.0,
-  "parking_now": 0.8198,
-  "wifi_raw": 39.0,
-  "scooters_raw": 5.0,
-  "wifi_city_raw": 167.0,
-  "inputs_override": {},
-  "bike_level": 1.0142,
-  "expected": 0.028915126323279805
+  "expected": 0.02028538118973708
  },
  {
   "anchor": "p__parkplatz_georgskommende",
-  "target": "2026-11-20T08:45",
-  "horizon_h": 4.25,
+  "target": "2026-11-27T04:15",
+  "horizon_h": 5.0,
   "temp_c": 2.6,
   "precip_mm": 0.0,
-  "parking_now": 0.2834,
-  "wifi_raw": 49.0,
-  "scooters_raw": 21.0,
-  "wifi_city_raw": 269.0,
+  "parking_now": 0.1916,
+  "wifi_raw": 17.0,
+  "scooters_raw": 7.0,
+  "wifi_city_raw": 266.0,
   "inputs_override": {
    "wifi_scale": {
     "p__parkplatz_georgskommende": 20.0
@@ -500,213 +212,357 @@
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 0.9683,
-  "expected": 0.2992384443480846
+  "bike_level": 1.1999,
+  "expected": 0.2983136060474084
  },
  {
   "anchor": "m_giebelhueuskes",
-  "target": "2026-12-03T18:45",
-  "horizon_h": 1.0,
-  "temp_c": 5.4,
+  "target": "2026-12-04T04:15",
+  "horizon_h": 5.75,
+  "temp_c": 1.9,
   "precip_mm": 0.0,
-  "parking_now": 0.7599,
+  "parking_now": 0.201,
+  "wifi_raw": 39.0,
+  "scooters_raw": 17.0,
+  "wifi_city_raw": 350.0,
+  "inputs_override": {},
+  "bike_level": 1.2049,
+  "expected": 0.07425646220027649
+ },
+ {
+  "anchor": "p__parkhaus_alter_steinweg",
+  "target": "2026-11-16T05:45",
+  "horizon_h": 4.0,
+  "temp_c": 0.4,
+  "precip_mm": 0.0,
+  "parking_now": 0.2069,
+  "wifi_raw": 17.0,
+  "scooters_raw": 23.0,
+  "wifi_city_raw": 20.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "p__parkhaus_alter_steinweg": 20.0
+   },
+   "scooter_scale": {
+    "p__parkhaus_alter_steinweg": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.4592,
+  "expected": 0.22934668053754048
+ },
+ {
+  "anchor": "s_ludgeri",
+  "target": "2026-11-20T08:30",
+  "horizon_h": 4.5,
+  "temp_c": 1.3,
+  "precip_mm": 0.0,
+  "parking_now": 0.2835,
+  "wifi_raw": 4.0,
+  "scooters_raw": 24.0,
+  "wifi_city_raw": 378.0,
+  "inputs_override": {},
+  "bike_level": 0.9683,
+  "expected": 0.013194690249939134
+ },
+ {
+  "anchor": "s_salz",
+  "target": "2026-11-18T11:15",
+  "horizon_h": 2.0,
+  "temp_c": 1.9,
+  "precip_mm": 1.62,
+  "parking_now": 0.1767,
+  "wifi_raw": 17.0,
+  "scooters_raw": 3.0,
+  "wifi_city_raw": 139.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "s_salz": 20.0
+   },
+   "scooter_scale": {
+    "s_salz": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.9463,
+  "expected": 0.3064509563780661
+ },
+ {
+  "anchor": "p__parkhaus_galeria",
+  "target": "2026-11-17T02:15",
+  "horizon_h": 0.5,
+  "temp_c": -0.3,
+  "precip_mm": 0.0,
+  "parking_now": 0.2096,
+  "wifi_raw": 2.0,
+  "scooters_raw": 22.0,
+  "wifi_city_raw": 271.0,
+  "inputs_override": {},
+  "bike_level": 1.0039,
+  "expected": 0.2814633305589233
+ },
+ {
+  "anchor": "p__parkhaus_stadthaus_3",
+  "target": "2026-11-30T22:45",
+  "horizon_h": 5.5,
+  "temp_c": 2.8,
+  "precip_mm": 0.0,
+  "parking_now": 0.7407,
+  "wifi_raw": 35.0,
+  "scooters_raw": 6.0,
+  "wifi_city_raw": 199.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "p__parkhaus_stadthaus_3": 20.0
+   },
+   "scooter_scale": {
+    "p__parkhaus_stadthaus_3": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.4085,
+  "expected": 0.19655390464368294
+ },
+ {
+  "anchor": "s_ludgeri",
+  "target": "2026-11-21T10:30",
+  "horizon_h": 2.0,
+  "temp_c": 3.6,
+  "precip_mm": 0.0,
+  "parking_now": 0.2826,
+  "wifi_raw": 11.0,
+  "scooters_raw": 19.0,
+  "wifi_city_raw": 200.0,
+  "inputs_override": {},
+  "bike_level": 1.0142,
+  "expected": 0.35345844712076985
+ },
+ {
+  "anchor": "p__parkhaus_bahnhofstrasse",
+  "target": "2026-12-01T07:30",
+  "horizon_h": 5.75,
+  "temp_c": 2.4,
+  "precip_mm": 0.0,
+  "parking_now": 0.2432,
+  "wifi_raw": 1.0,
+  "scooters_raw": 6.0,
+  "wifi_city_raw": 288.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "p__parkhaus_bahnhofstrasse": 20.0
+   },
+   "scooter_scale": {
+    "p__parkhaus_bahnhofstrasse": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 1.0883,
+  "expected": 0.21608532240939113
+ },
+ {
+  "anchor": "p__parkhaus_cineplex",
+  "target": "2026-12-05T04:15",
+  "horizon_h": 0.25,
+  "temp_c": 3.6,
+  "precip_mm": 1.88,
+  "parking_now": 0.3718,
+  "wifi_raw": 31.0,
+  "scooters_raw": 9.0,
+  "wifi_city_raw": 116.0,
+  "inputs_override": {},
+  "bike_level": 1.0737,
+  "expected": 0.3115550149758495
+ },
+ {
+  "anchor": "m_rathaus",
+  "target": "2026-11-17T08:30",
+  "horizon_h": 1.0,
+  "temp_c": 1.1,
+  "precip_mm": 0.47,
+  "parking_now": 0.196,
+  "wifi_raw": 5.0,
+  "scooters_raw": 15.0,
+  "wifi_city_raw": 270.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "m_rathaus": 20.0
+   },
+   "scooter_scale": {
+    "m_rathaus": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 1.0039,
+  "expected": 0.009417529426752669
+ },
+ {
+  "anchor": "m_kiepenkerl",
+  "target": "2026-11-30T16:30",
+  "horizon_h": 5.25,
+  "temp_c": 7.4,
+  "precip_mm": 0.0,
+  "parking_now": 0.58,
+  "wifi_raw": 31.0,
+  "scooters_raw": 23.0,
+  "wifi_city_raw": 372.0,
+  "inputs_override": {},
+  "bike_level": 0.4085,
+  "expected": 0.47838480811143735
+ },
+ {
+  "anchor": "p__parkhaus_engelenschanze",
+  "target": "2026-11-23T19:15",
+  "horizon_h": 0.25,
+  "temp_c": 2.8,
+  "precip_mm": 0.0,
+  "parking_now": 0.6603,
+  "wifi_raw": 12.0,
+  "scooters_raw": 15.0,
+  "wifi_city_raw": 259.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "p__parkhaus_engelenschanze": 20.0
+   },
+   "scooter_scale": {
+    "p__parkhaus_engelenschanze": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.4364,
+  "expected": 0.6704694459869143
+ },
+ {
+  "anchor": "b_neutor",
+  "target": "2026-11-22T18:15",
+  "horizon_h": 0.5,
+  "temp_c": 4.2,
+  "precip_mm": 0.0,
+  "parking_now": 0.1949,
+  "wifi_raw": 14.0,
+  "scooters_raw": 7.0,
+  "wifi_city_raw": 205.0,
+  "inputs_override": {},
+  "bike_level": 0.6961,
+  "expected": 0.27394894776093165
+ },
+ {
+  "anchor": "m_aegidii",
+  "target": "2026-11-25T23:45",
+  "horizon_h": 1.25,
+  "temp_c": 1.5,
+  "precip_mm": 0.0,
+  "parking_now": 0.1817,
+  "wifi_raw": 44.0,
+  "scooters_raw": 7.0,
+  "wifi_city_raw": 294.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "m_aegidii": 20.0
+   },
+   "scooter_scale": {
+    "m_aegidii": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 1.169,
+  "expected": 0.029989871650182354
+ },
+ {
+  "anchor": "p__parkplatz_schlossplatz_nord",
+  "target": "2026-11-17T14:00",
+  "horizon_h": 0.0,
+  "temp_c": 4.0,
+  "precip_mm": 1.54,
+  "parking_now": 0.6898,
+  "wifi_raw": 39.0,
+  "scooters_raw": 5.0,
+  "wifi_city_raw": 167.0,
+  "inputs_override": {},
+  "bike_level": 1.0039,
+  "expected": 0.6428369493003658
+ },
+ {
+  "anchor": "b_wolbecker",
+  "target": "2026-11-18T13:45",
+  "horizon_h": 3.0,
+  "temp_c": 3.6,
+  "precip_mm": 0.99,
+  "parking_now": 0.5376,
+  "wifi_raw": 49.0,
+  "scooters_raw": 21.0,
+  "wifi_city_raw": 269.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "b_wolbecker": 20.0
+   },
+   "scooter_scale": {
+    "b_wolbecker": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.9463,
+  "expected": 0.9752086511564744
+ },
+ {
+  "anchor": "p__parkplatz_schlossplatz_sued",
+  "target": "2026-11-15T10:00",
+  "horizon_h": 5.5,
+  "temp_c": 4.4,
+  "precip_mm": 0.59,
+  "parking_now": 0.2609,
   "wifi_raw": 0.0,
   "scooters_raw": 17.0,
   "wifi_city_raw": 105.0,
   "inputs_override": {},
-  "bike_level": 1.2049,
-  "expected": 0.5498548830452199
+  "bike_level": 0.7081,
+  "expected": 1.0
  },
  {
-  "anchor": "p__parkplatz_hoerster_platz",
-  "target": "2026-11-24T02:30",
-  "horizon_h": 4.0,
-  "temp_c": -0.3,
+  "anchor": "p__halle_muensterland_p1",
+  "target": "2026-12-03T01:00",
+  "horizon_h": 3.0,
+  "temp_c": 1.3,
   "precip_mm": 0.0,
-  "parking_now": 0.1897,
+  "parking_now": 0.2006,
   "wifi_raw": 49.0,
   "scooters_raw": 22.0,
   "wifi_city_raw": 182.0,
   "inputs_override": {
    "wifi_scale": {
-    "p__parkplatz_hoerster_platz": 20.0
+    "p__halle_muensterland_p1": 20.0
    },
    "scooter_scale": {
-    "p__parkplatz_hoerster_platz": 12.0
+    "p__halle_muensterland_p1": 12.0
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 0.4364,
-  "expected": 0.25338352653106844
+  "bike_level": 1.2112,
+  "expected": 0.2395304840879106
  },
  {
-  "anchor": "n_kuhviertel",
-  "target": "2026-11-22T07:45",
-  "horizon_h": 4.25,
+  "anchor": "s_ludgeri",
+  "target": "2026-11-17T09:00",
+  "horizon_h": 2.5,
   "temp_c": 1.8,
   "precip_mm": 0.0,
-  "parking_now": 0.2923,
+  "parking_now": 0.1993,
   "wifi_raw": 57.0,
   "scooters_raw": 18.0,
   "wifi_city_raw": 143.0,
   "inputs_override": {},
-  "bike_level": 0.6961,
-  "expected": 0.047781548902343846
- },
- {
-  "anchor": "m_aegidii",
-  "target": "2026-12-03T22:00",
-  "horizon_h": 3.0,
-  "temp_c": 4.1,
-  "precip_mm": 0.0,
-  "parking_now": 0.6879,
-  "wifi_raw": 52.0,
-  "scooters_raw": 9.0,
-  "wifi_city_raw": 58.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "m_aegidii": 20.0
-   },
-   "scooter_scale": {
-    "m_aegidii": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 1.2049,
-  "expected": 0.032888602298931646
- },
- {
-  "anchor": "t_hbf",
-  "target": "2026-12-04T12:45",
-  "horizon_h": 6.0,
-  "temp_c": 4.9,
-  "precip_mm": 0.0,
-  "parking_now": 0.2883,
-  "wifi_raw": 35.0,
-  "scooters_raw": 21.0,
-  "wifi_city_raw": 269.0,
-  "inputs_override": {},
-  "bike_level": 1.169,
-  "expected": 0.227934480491579
- },
- {
-  "anchor": "t_domplatz",
-  "target": "2026-12-03T19:45",
-  "horizon_h": 1.25,
-  "temp_c": 4.7,
-  "precip_mm": 0.0,
-  "parking_now": 0.7019,
-  "wifi_raw": 23.0,
-  "scooters_raw": 22.0,
-  "wifi_city_raw": 202.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "t_domplatz": 20.0
-   },
-   "scooter_scale": {
-    "t_domplatz": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 1.2049,
-  "expected": 0.37568609454581325
- },
- {
-  "anchor": "s_rothenburg",
-  "target": "2026-11-23T18:30",
-  "horizon_h": 5.0,
-  "temp_c": 3.5,
-  "precip_mm": 0.05,
-  "parking_now": 0.6746,
-  "wifi_raw": 23.0,
-  "scooters_raw": 3.0,
-  "wifi_city_raw": 100.0,
-  "inputs_override": {},
-  "bike_level": 0.4364,
-  "expected": 0.4922281514999539
- },
- {
-  "anchor": "b_gartenstr",
-  "target": "2026-12-04T12:15",
-  "horizon_h": 0.5,
-  "temp_c": 5.0,
-  "precip_mm": 0.0,
-  "parking_now": 0.7201,
-  "wifi_raw": 41.0,
-  "scooters_raw": 19.0,
-  "wifi_city_raw": 130.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "b_gartenstr": 20.0
-   },
-   "scooter_scale": {
-    "b_gartenstr": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 1.169,
-  "expected": 0.5281876098326672
- },
- {
-  "anchor": "b_promenade",
-  "target": "2026-12-01T21:45",
-  "horizon_h": 1.75,
-  "temp_c": 4.6,
-  "precip_mm": 0.0,
-  "parking_now": 0.3733,
-  "wifi_raw": 37.0,
-  "scooters_raw": 21.0,
-  "wifi_city_raw": 76.0,
-  "inputs_override": {},
-  "bike_level": 1.0883,
-  "expected": 0.1939379809891213
- },
- {
-  "anchor": "m_aegidii",
-  "target": "2026-11-23T22:00",
-  "horizon_h": 3.25,
-  "temp_c": 1.4,
-  "precip_mm": 0.0,
-  "parking_now": 0.6806,
-  "wifi_raw": 16.0,
-  "scooters_raw": 13.0,
-  "wifi_city_raw": 233.0,
-  "inputs_override": {
-   "wifi_scale": {
-    "m_aegidii": 20.0
-   },
-   "scooter_scale": {
-    "m_aegidii": 12.0
-   },
-   "wifi_city_scale": 250.0
-  },
-  "bike_level": 0.4364,
-  "expected": 0.022026296599243184
- },
- {
-  "anchor": "p__tiefgarage_hafenmarkt",
-  "target": "2026-11-29T00:15",
-  "horizon_h": 1.5,
-  "temp_c": 4.1,
-  "precip_mm": 0.0,
-  "parking_now": 0.2743,
-  "wifi_raw": 23.0,
-  "scooters_raw": 9.0,
-  "wifi_city_raw": 69.0,
-  "inputs_override": {},
-  "bike_level": 0.9652,
-  "expected": 0.24041191316801433
+  "bike_level": 1.0039,
+  "expected": 0.06554134026832706
  },
  {
   "anchor": "p__parkhaus_aegidii",
-  "target": "2026-11-16T01:00",
-  "horizon_h": 0.5,
-  "temp_c": 0.8,
+  "target": "2026-12-06T10:45",
+  "horizon_h": 2.0,
+  "temp_c": 7.6,
   "precip_mm": 0.0,
-  "parking_now": 0.1967,
-  "wifi_raw": 36.0,
-  "scooters_raw": 23.0,
-  "wifi_city_raw": 94.0,
+  "parking_now": 0.2551,
+  "wifi_raw": 52.0,
+  "scooters_raw": 9.0,
+  "wifi_city_raw": 58.0,
   "inputs_override": {
    "wifi_scale": {
     "p__parkhaus_aegidii": 20.0
@@ -716,7 +572,151 @@
    },
    "wifi_city_scale": 250.0
   },
-  "bike_level": 0.4592,
-  "expected": 0.2157104783355287
+  "bike_level": 0.7043,
+  "expected": 0.44795574151297946
+ },
+ {
+  "anchor": "m_lamberti",
+  "target": "2026-11-23T02:30",
+  "horizon_h": 3.75,
+  "temp_c": -1.2,
+  "precip_mm": 1.03,
+  "parking_now": 0.2055,
+  "wifi_raw": 35.0,
+  "scooters_raw": 21.0,
+  "wifi_city_raw": 269.0,
+  "inputs_override": {},
+  "bike_level": 0.6961,
+  "expected": 0.043379243364291165
+ },
+ {
+  "anchor": "t_eisenbahn",
+  "target": "2026-12-06T17:15",
+  "horizon_h": 0.75,
+  "temp_c": 7.5,
+  "precip_mm": 0.0,
+  "parking_now": 0.4919,
+  "wifi_raw": 23.0,
+  "scooters_raw": 22.0,
+  "wifi_city_raw": 202.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "t_eisenbahn": 20.0
+   },
+   "scooter_scale": {
+    "t_eisenbahn": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.7043,
+  "expected": 0.623551903869602
+ },
+ {
+  "anchor": "p__parkhaus_cineplex",
+  "target": "2026-11-27T11:45",
+  "horizon_h": 4.5,
+  "temp_c": 7.7,
+  "precip_mm": 0.01,
+  "parking_now": 0.2689,
+  "wifi_raw": 23.0,
+  "scooters_raw": 3.0,
+  "wifi_city_raw": 100.0,
+  "inputs_override": {},
+  "bike_level": 1.1401,
+  "expected": 0.6925608447753575
+ },
+ {
+  "anchor": "b_hammer",
+  "target": "2026-11-23T17:45",
+  "horizon_h": 0.75,
+  "temp_c": 1.1,
+  "precip_mm": 3.78,
+  "parking_now": 0.7946,
+  "wifi_raw": 41.0,
+  "scooters_raw": 19.0,
+  "wifi_city_raw": 130.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "b_hammer": 20.0
+   },
+   "scooter_scale": {
+    "b_hammer": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.4364,
+  "expected": 0.8762864746027812
+ },
+ {
+  "anchor": "b_gartenstr",
+  "target": "2026-11-22T12:45",
+  "horizon_h": 6.0,
+  "temp_c": 4.5,
+  "precip_mm": 0.0,
+  "parking_now": 0.2518,
+  "wifi_raw": 37.0,
+  "scooters_raw": 21.0,
+  "wifi_city_raw": 76.0,
+  "inputs_override": {},
+  "bike_level": 0.6961,
+  "expected": 0.19441020049726948
+ },
+ {
+  "anchor": "t_domplatz",
+  "target": "2026-11-21T14:15",
+  "horizon_h": 5.5,
+  "temp_c": 4.9,
+  "precip_mm": 0.0,
+  "parking_now": 0.2868,
+  "wifi_raw": 16.0,
+  "scooters_raw": 13.0,
+  "wifi_city_raw": 233.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "t_domplatz": 20.0
+   },
+   "scooter_scale": {
+    "t_domplatz": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 1.0142,
+  "expected": 0.24295168623705748
+ },
+ {
+  "anchor": "b_gartenstr",
+  "target": "2026-12-06T18:00",
+  "horizon_h": 5.0,
+  "temp_c": 7.5,
+  "precip_mm": 0.0,
+  "parking_now": 0.2622,
+  "wifi_raw": 23.0,
+  "scooters_raw": 9.0,
+  "wifi_city_raw": 69.0,
+  "inputs_override": {},
+  "bike_level": 0.7043,
+  "expected": 0.2132701404452162
+ },
+ {
+  "anchor": "p__parkhaus_cineplex",
+  "target": "2026-11-18T04:45",
+  "horizon_h": 4.5,
+  "temp_c": -1.2,
+  "precip_mm": 1.32,
+  "parking_now": 0.2001,
+  "wifi_raw": 36.0,
+  "scooters_raw": 23.0,
+  "wifi_city_raw": 94.0,
+  "inputs_override": {
+   "wifi_scale": {
+    "p__parkhaus_cineplex": 20.0
+   },
+   "scooter_scale": {
+    "p__parkhaus_cineplex": 12.0
+   },
+   "wifi_city_scale": 250.0
+  },
+  "bike_level": 0.9463,
+  "expected": 0.2505060070142654
  }
 ]
