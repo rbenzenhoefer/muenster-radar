@@ -1,11 +1,11 @@
 {
   "accept": true,
   "verdict": "uebernommen",
-  "reason": "real: neu 16.10 vs. laufend 16.77 Punkte; Validierung neu 4.76 vs. 4.49",
+  "reason": "real: neu 15.45 vs. laufend 22.10 Punkte; Validierung neu 5.10 vs. 4.76",
   "split": "real",
-  "new": 0.16102960373562997,
-  "old": 0.1676835225136817,
-  "new_val": 0.04760214312363846,
-  "old_val": 0.04493052374751191,
-  "version": "2026-12-07+1976echt"
+  "new": 0.1545174258360146,
+  "old": 0.22100222797140115,
+  "new_val": 0.051007916188906155,
+  "old_val": 0.047578678041352865,
+  "version": "2026-12-09+7533echt"
 }
